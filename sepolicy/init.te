@@ -1,0 +1,2 @@
+# Android 10 init binds the selected stock Wi-Fi files over the five shared Wi-Fi files only.
+allow init vendor_wifi_bind_target_file:file mounton;

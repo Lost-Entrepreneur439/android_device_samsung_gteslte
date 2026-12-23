@@ -1,0 +1,6 @@
+on property:ro.vendor.wifi.variant=t377t
+    mount none /vendor/etc/wifi/gteslte/SM-T377T/bcmdhd_apsta.bin /vendor/etc/wifi/bcmdhd_apsta.bin bind
+    mount none /vendor/etc/wifi/gteslte/SM-T377T/bcmdhd_mfg.bin /vendor/etc/wifi/bcmdhd_mfg.bin bind
+    mount none /vendor/etc/wifi/gteslte/SM-T377T/bcmdhd_sta.bin /vendor/etc/wifi/bcmdhd_sta.bin bind
+    mount none /vendor/etc/wifi/gteslte/SM-T377T/nvram_mfg.txt /vendor/etc/wifi/nvram_mfg.txt bind
+    mount none /vendor/etc/wifi/gteslte/SM-T377T/nvram_net.txt /vendor/etc/wifi/nvram_net.txt bind

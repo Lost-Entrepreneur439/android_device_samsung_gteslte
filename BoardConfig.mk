@@ -24,6 +24,9 @@ TARGET_OTA_ASSERT_DEVICE := gteslte,gtesltetmo,gtesltebmc
 # Bluetooth
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(LOCAL_PATH)/bluetooth
 
+# SELinux
+BOARD_SEPOLICY_DIRS += device/samsung/gteslte/sepolicy
+
 # Include path
 TARGET_SPECIFIC_HEADER_PATH += $(LOCAL_PATH)/include
 

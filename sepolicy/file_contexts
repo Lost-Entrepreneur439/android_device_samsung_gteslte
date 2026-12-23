@@ -1,0 +1,5 @@
+/(vendor|system/vendor)/etc/wifi/bcmdhd_apsta\.bin    u:object_r:vendor_wifi_bind_target_file:s0
+/(vendor|system/vendor)/etc/wifi/bcmdhd_mfg\.bin     u:object_r:vendor_wifi_bind_target_file:s0
+/(vendor|system/vendor)/etc/wifi/bcmdhd_sta\.bin     u:object_r:vendor_wifi_bind_target_file:s0
+/(vendor|system/vendor)/etc/wifi/nvram_mfg\.txt      u:object_r:vendor_wifi_bind_target_file:s0
+/(vendor|system/vendor)/etc/wifi/nvram_net\.txt      u:object_r:vendor_wifi_bind_target_file:s0

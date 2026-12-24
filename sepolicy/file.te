@@ -1,0 +1,5 @@
+# The five shared Wi-Fi files that a selected model set is bind-mounted over.
+type vendor_wifi_bind_target_file, vendor_file_type, file_type;
+
+# Without a selected model the shared files stay readable as vendor_configs_file is.
+allow domain vendor_wifi_bind_target_file:file { read getattr map open };

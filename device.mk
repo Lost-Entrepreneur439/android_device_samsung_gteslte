@@ -118,5 +118,32 @@ PRODUCT_COPY_FILES += \
 # Inherit from universal3475-common
 $(call inherit-product, device/samsung/universal3475-common/device-common.mk)
 
+# Wi-fi stock inputs are optional by model, but each present model directory must be complete.
+# Inputs are supplied outside this component tree; do not substitute generic vendor Wi-fi files.
+WIFI_STOCK_ROOT := .local/vendor-wifi/gteslte
+WIFI_STOCK_FILES := bcmdhd_apsta.bin bcmdhd_mfg.bin bcmdhd_sta.bin nvram_mfg.txt nvram_net.txt
+WIFI_STOCK_T377W := $(WIFI_STOCK_ROOT)/SM-T377W/T377WVLS3BTJ1
+WIFI_STOCK_T377T := $(WIFI_STOCK_ROOT)/SM-T377T/T377TUVU1BQI5
+
+ifneq ($(wildcard $(WIFI_STOCK_T377W)/.),)
+WIFI_STOCK_T377W_MISSING := $(foreach f,$(WIFI_STOCK_FILES),$(if $(wildcard $(WIFI_STOCK_T377W)/$(f)),,$(f)))
+ifneq ($(strip $(WIFI_STOCK_T377W_MISSING)),)
+$(error Incomplete SM-T377W Wi-fi input set under $(WIFI_STOCK_T377W); missing: $(WIFI_STOCK_T377W_MISSING))
+endif
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(WIFI_STOCK_FILES),$(WIFI_STOCK_T377W)/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/wifi/gteslte/SM-T377W/$(f)) \
+    device/samsung/gteslte/ramdisk/etc/init.gteslte.t377w.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gteslte.t377w.rc
+endif
+
+ifneq ($(wildcard $(WIFI_STOCK_T377T)/.),)
+WIFI_STOCK_T377T_MISSING := $(foreach f,$(WIFI_STOCK_FILES),$(if $(wildcard $(WIFI_STOCK_T377T)/$(f)),,$(f)))
+ifneq ($(strip $(WIFI_STOCK_T377T_MISSING)),)
+$(error Incomplete SM-T377T Wi-fi input set under $(WIFI_STOCK_T377T); missing: $(WIFI_STOCK_T377T_MISSING))
+endif
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(WIFI_STOCK_FILES),$(WIFI_STOCK_T377T)/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/wifi/gteslte/SM-T377T/$(f)) \
+    device/samsung/gteslte/ramdisk/etc/init.gteslte.t377t.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gteslte.t377t.rc
+endif
+
 # Call the proprietary setup
 $(call inherit-product, vendor/samsung/on5ltetmo/on5ltetmo-vendor.mk)
